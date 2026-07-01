@@ -25,7 +25,7 @@ env="local"
 
 ## Проверка
 
-После будущего этапа с добавлением backend endpoint `/metrics` можно будет проверить target:
+После запуска backend можно проверить target:
 
 ```text
 http://localhost:9090/targets
@@ -37,7 +37,7 @@ http://localhost:9090/targets
 UP
 ```
 
-На текущем этапе target может быть `DOWN`, потому что backend endpoint `/metrics` ещё не реализован.
+Target будет `DOWN`, если backend не запущен или порт `3000` недоступен.
 
 ## Путь к production
 

@@ -44,15 +44,15 @@ docker compose down -v
 
 ## Текущий этап
 
-Сейчас выполнен второй этап: добавлен конфиг Prometheus для будущего сбора backend-метрик. Backend endpoint `/metrics` ещё не реализован, поэтому target Prometheus может быть `DOWN`.
+Сейчас выполнен третий этап: backend отдаёт технический endpoint `/metrics`, а Prometheus уже настроен на его сбор.
 
 На следующих этапах будут добавлены:
 
-- backend endpoint `/metrics`;
+- HTTP-метрики backend-запросов;
 - JSON-логирование backend;
 - конфиги Loki и Promtail;
 - datasources и dashboards для Grafana.
 
 ## Важно
 
-Не считай этот стек полностью рабочим до завершения следующих этапов. На текущем этапе проверяется только валидность `docker compose config` и корректность подключения Prometheus config.
+Не считай этот стек полностью рабочим до завершения следующих этапов. На текущем этапе уже можно проверить `GET /metrics` и Prometheus target после запуска backend.

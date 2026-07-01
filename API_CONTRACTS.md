@@ -10,6 +10,24 @@ http://localhost:3000/api
 
 Frontend использует этот base URL в `frontend/src/shared/api/axios.ts`.
 
+## Observability
+
+### GET `/metrics`
+
+Технический endpoint backend для Prometheus. Не входит в frontend API base URL `/api` и не используется frontend-сервисами.
+
+Response:
+
+```text
+Prometheus text exposition format
+```
+
+На этапе 3 endpoint отдаёт default Node.js/process metrics с prefix:
+
+```text
+online_shop_backend_
+```
+
 ## Общие правила
 
 - В URL-параметрах `:userId` фактически передается Yandex ID пользователя (`psuid`), а не внутренний `users.id`.

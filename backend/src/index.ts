@@ -3,6 +3,7 @@ import dotenv from "dotenv";
 import express from "express";
 import { connectDB, sequelize } from "./db";
 import "./models";
+import { getMetrics, getMetricsContentType } from "./observability";
 import router from "./routers";
 import seeders from "./seeders";
 
@@ -20,6 +21,11 @@ app.use(
 		allowedHeaders: ["Content-Type", "Authorization"],
 	})
 );
+
+app.get("/metrics", async (_req, res) => {
+	res.set("Content-Type", getMetricsContentType());
+	res.send(await getMetrics());
+});
 
 app.use("/api", router);
 
