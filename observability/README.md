@@ -44,11 +44,10 @@ docker compose down -v
 
 ## Текущий этап
 
-Сейчас выполнен только первый этап: создан базовый Docker-каркас. Сервисы объявлены в `docker-compose.yml`, но рабочие конфиги Prometheus, Loki, Promtail и provisioning Grafana ещё не подключены.
+Сейчас выполнен второй этап: добавлен конфиг Prometheus для будущего сбора backend-метрик. Backend endpoint `/metrics` ещё не реализован, поэтому target Prometheus может быть `DOWN`.
 
 На следующих этапах будут добавлены:
 
-- scrape-конфиг Prometheus для backend `/metrics`;
 - backend endpoint `/metrics`;
 - JSON-логирование backend;
 - конфиги Loki и Promtail;
@@ -56,4 +55,4 @@ docker compose down -v
 
 ## Важно
 
-Не считай этот стек полностью рабочим до завершения следующих этапов. На первом этапе проверяется только валидность `docker compose config`.
+Не считай этот стек полностью рабочим до завершения следующих этапов. На текущем этапе проверяется только валидность `docker compose config` и корректность подключения Prometheus config.
