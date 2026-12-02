@@ -2,6 +2,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 import express from "express";
 import { connectDB, sequelize } from "./db";
+import { metricsMiddleware } from "./middlewares/metricsMiddleware";
 import "./models";
 import { getMetrics, getMetricsContentType } from "./observability";
 import router from "./routers";
@@ -13,6 +14,7 @@ const PORT = process.env.PORT || 3000;
 export const app = express();
 
 app.use(express.json());
+app.use(metricsMiddleware);
 
 app.use(
 	cors({

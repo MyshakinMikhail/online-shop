@@ -44,15 +44,14 @@ docker compose down -v
 
 ## Текущий этап
 
-Сейчас выполнен третий этап: backend отдаёт технический endpoint `/metrics`, а Prometheus уже настроен на его сбор.
+Сейчас выполнен четвёртый этап: backend отдаёт `/metrics`, Prometheus настроен на сбор метрик, а Express-запросы пишутся в HTTP-метрики.
 
 На следующих этапах будут добавлены:
 
-- HTTP-метрики backend-запросов;
 - JSON-логирование backend;
 - конфиги Loki и Promtail;
 - datasources и dashboards для Grafana.
 
 ## Важно
 
-Не считай этот стек полностью рабочим до завершения следующих этапов. На текущем этапе уже можно проверить `GET /metrics` и Prometheus target после запуска backend.
+Стек ещё не полностью рабочий как единая система логирования: Loki, Promtail и Grafana provisioning будут подключены на следующих этапах.
