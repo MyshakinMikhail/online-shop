@@ -1,14 +1,15 @@
 import request from "supertest";
 import { beforeEach, describe, expect, it } from "vitest";
-import { clearTables } from "../../src/db/index";
-import { app } from "../../src/index";
+import { app } from "../../src/app";
 import { mockUserForCreate } from "../../src/mocks/users/index";
 import { User } from "../../src/models/index";
+import "./setup";
+import { clearTestTables } from "./testDatabase";
 
 const user = mockUserForCreate;
 
 beforeEach(async () => {
-	await clearTables();
+	await clearTestTables();
 	await User.create(user);
 });
 

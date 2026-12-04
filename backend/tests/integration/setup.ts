@@ -1,12 +1,6 @@
 import { afterAll, beforeAll } from "vitest";
-import { clearAndCreateDB, disconnectDB } from "../../src/db/index";
+import { disconnectDB } from "../../src/db";
+import { resetTestDatabase } from "./testDatabase";
 
-beforeAll(async () => {
-	// чистит таблицы, пересоздает бд для каждого тестового файла и подключается к ней!
-	await clearAndCreateDB();
-});
-
-afterAll(async () => {
-	// отключаем соединение с бд, после выполнения всех тестов
-	await disconnectDB();
-});
+beforeAll(resetTestDatabase);
+afterAll(disconnectDB);

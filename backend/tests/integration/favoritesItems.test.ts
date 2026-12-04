@@ -1,12 +1,13 @@
 import request from "supertest";
 import { beforeEach, describe, expect, it } from "vitest";
-import { clearTables } from "../../src/db";
 import { Category, Favorite, Product, User } from "../../src/models/index";
 import { ProductAttributes } from "../../src/models/Product";
-import { app } from "./../../src/index";
+import { app } from "../../src/app";
 import { mockCategories } from "./../../src/mocks/categories/mockCategories";
 import { mockProducts } from "./../../src/mocks/products/index";
 import { mockTestUser } from "./../../src/mocks/users/mockTestUsers";
+import "./setup";
+import { clearTestTables } from "./testDatabase";
 
 const user = mockTestUser;
 
@@ -15,7 +16,7 @@ const category = mockCategories[1];
 let userId: number;
 
 beforeEach(async () => {
-	await clearTables();
+	await clearTestTables();
 	createdProducts.length = 0;
 
 	const createdUser = await User.create(user);

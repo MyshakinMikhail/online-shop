@@ -96,7 +96,10 @@ npm run format:check
 - Не размещай бизнес-логику в router.
 - При добавлении endpoint обновляй router, controller, service и при необходимости `API_CONTRACTS.md`.
 - Для валидации используй существующие утилиты в `src/utils/validation`.
-- БД зависит от `.env`: `DB_NAME`, `DB_NAME_TEST`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT`, `IS_TESTING_STATUS`.
+- Backend читает `DATABASE_URL` из окружения или `backend/.env`. Для локального PostgreSQL без
+  TLS укажи `DATABASE_SSL=disable`.
+- Интеграционные тесты используют `TEST_DATABASE_URL`, `TEST_DATABASE_NAME` и `TEST_DATABASE_USER`
+  из того же файла или из окружения. Перед очисткой проверь отдельную тестовую базу и роль.
 
 ## Правила изменений
 
